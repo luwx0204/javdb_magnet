@@ -250,6 +250,16 @@ Windows 使用者可直接執行 `start.bat`，它會顯示選單：
 
 排行榜輸出檔名：`ranking_yearly_<年份>_subtitle_first`（年度有碼 TOP 20，來自 JavDB 年度報告）、`ranking_monthly_subtitle_first`、`ranking_weekly_subtitle_first`。舊的月榜流程仍可用 `start.bat --monthly`。
 
+### 在其他電腦使用
+
+Release 壓縮包已包含 Windows 版 `javdb-cli`（放在 `tools/javdb-cli/`），解壓後：
+
+1. 電腦需安裝 Python 3.10+（安裝時勾選 Add Python to PATH）
+2. 雙擊 `start.bat`：首次運行會自動安裝缺少的 Python 依賴；也可先雙擊 `install.bat` 手動安裝
+3. 之後即可使用選單查詢番號清單、貼上番號或拉取年/月/周排行榜磁力
+
+> 若從源碼倉庫直接下載（不含 Release 的 `tools/` 目錄），查詢不在 `code_id_map.json` 中的新番號時，請自行準備 `javdb-cli` 並透過 `--javdb-cli` 指定。
+
 由於 JavDB 現時匿名搜索需要登入，可用 `javdb-cli` 的公開前綴列表介面先解析番號對應的影片 ID（需要先準備 `javdb-cli` 執行檔）：
 
 ```bash
@@ -269,6 +279,7 @@ python batch_subtitle_magnets.py 番號清單.txt --javdb-cli /path/to/javdb-cli
 ### v1.1.5 (2026-12-31)
 * 🎬 **Batch Subtitle-First**: Added `batch_subtitle_magnets.py` for batch code lookup with subtitle priority.
 * 🖱️ **Interactive Menu**: `start.bat` now provides menu options for file lookup, pasted codes, and yearly/monthly/weekly ranking magnets.
+* 📦 **Portable Release**: Added auto dependency installation and Windows release package with bundled `javdb-cli`.
 * 🔤 **Priority Update**: Magnet priority now prefers subtitle (subtitle+HD > subtitle > HD > first).
 * 🗺️ **ID Resolution**: Supports public prefix listing via `javdb-cli` to resolve codes to JavDB IDs without login.
 
