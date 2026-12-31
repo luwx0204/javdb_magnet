@@ -241,7 +241,14 @@ python javdb_magnet_cli.py top30 --export txt --output my_magnets.txt
 python batch_subtitle_magnets.py 番號清單.txt
 ```
 
-Windows 使用者也可直接執行 `start.bat`：會彈出檔案選擇視窗，選擇番號清單後自動查詢（字幕優先），完成後顯示輸出檔案路徑。舊的月榜功能可用 `start.bat --monthly`。
+Windows 使用者可直接執行 `start.bat`，它會顯示選單：
+
+1. 選擇/輸入番號清單檔案並查詢（可輸入或拖入路徑，按 Enter 開檔案選擇視窗）
+2. 貼上番號查詢（支援多行，空格/逗號/分號分隔）
+3. 拉取排行榜磁力（年榜 / 月榜 / 周榜，字幕優先）
+0. 退出
+
+排行榜輸出檔名：`ranking_yearly_<年份>_subtitle_first`（年度有碼 TOP 20，來自 JavDB 年度報告）、`ranking_monthly_subtitle_first`、`ranking_weekly_subtitle_first`。舊的月榜流程仍可用 `start.bat --monthly`。
 
 由於 JavDB 現時匿名搜索需要登入，可用 `javdb-cli` 的公開前綴列表介面先解析番號對應的影片 ID（需要先準備 `javdb-cli` 執行檔）：
 
@@ -261,7 +268,7 @@ python batch_subtitle_magnets.py 番號清單.txt --javdb-cli /path/to/javdb-cli
 
 ### v1.1.5 (2026-12-31)
 * 🎬 **Batch Subtitle-First**: Added `batch_subtitle_magnets.py` for batch code lookup with subtitle priority.
-* 🖱️ **File Picker**: `start.bat` now opens a file chooser, runs batch lookup, and saves results by input filename.
+* 🖱️ **Interactive Menu**: `start.bat` now provides menu options for file lookup, pasted codes, and yearly/monthly/weekly ranking magnets.
 * 🔤 **Priority Update**: Magnet priority now prefers subtitle (subtitle+HD > subtitle > HD > first).
 * 🗺️ **ID Resolution**: Supports public prefix listing via `javdb-cli` to resolve codes to JavDB IDs without login.
 
