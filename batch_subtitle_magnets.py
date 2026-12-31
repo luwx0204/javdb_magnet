@@ -224,7 +224,7 @@ def main():
     parser = argparse.ArgumentParser(description="批次查詢番號磁力（字幕優先）")
     parser.add_argument("input", help="番號清單 txt，每行一個番號")
     parser.add_argument("--output-dir", default="magnet", help="輸出目錄（默認 magnet）")
-    parser.add_argument("--stem", default="tier100_subtitle_first", help="輸出檔名前綴")
+    parser.add_argument("--stem", default="", help="輸出檔名前綴（默認取輸入檔名）")
     parser.add_argument("--force", action="store_true", help="忽略既有 JSON 進度，重新查詢全部")
     parser.add_argument("--limit", type=int, default=0, help="只查前 N 個（0=全部）")
     parser.add_argument("--id-map", default="code_id_map.json", help="番號->JavDB ID 的 JSON 映射檔")
@@ -238,6 +238,10 @@ def main():
     if not codes:
         print("清單為空")
         return
+
+    if not args.stem:
+        base = os.path.splitext(os.path.basename(args.input))[0]
+        args.stem = re.sub(r'[\\/:*?"<>|]+', '_', base).strip() or "subtitle_first"
 
     os.makedirs(args.output_dir, exist_ok=True)
     id_map = load_id_map(args.id_map)

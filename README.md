@@ -241,17 +241,19 @@ python javdb_magnet_cli.py top30 --export txt --output my_magnets.txt
 python batch_subtitle_magnets.py 番號清單.txt
 ```
 
+Windows 使用者也可直接執行 `start.bat`：會彈出檔案選擇視窗，選擇番號清單後自動查詢（字幕優先），完成後顯示輸出檔案路徑。舊的月榜功能可用 `start.bat --monthly`。
+
 由於 JavDB 現時匿名搜索需要登入，可用 `javdb-cli` 的公開前綴列表介面先解析番號對應的影片 ID（需要先準備 `javdb-cli` 執行檔）：
 
 ```bash
 python batch_subtitle_magnets.py 番號清單.txt --javdb-cli /path/to/javdb-cli
 ```
 
-輸出檔案（預設在 `magnet/`）：
+輸出檔案（預設在 `magnet/`，檔名前綴取自輸入檔名）：
 
-- `tier100_subtitle_first_纯磁力.txt`：純磁力清單（每行一個）
-- `tier100_subtitle_first_对照表.tsv`：番號、是否字幕、標籤、大小、磁力
-- `tier100_subtitle_first.json`：詳細結果與斷點續傳進度
+- `<檔名>_纯磁力.txt`：純磁力清單（每行一個）
+- `<檔名>_对照表.tsv`：番號、是否字幕、標籤、大小、磁力
+- `<檔名>.json`：詳細結果與斷點續傳進度
 
 ---
 
@@ -259,6 +261,7 @@ python batch_subtitle_magnets.py 番號清單.txt --javdb-cli /path/to/javdb-cli
 
 ### v1.1.5 (2026-12-31)
 * 🎬 **Batch Subtitle-First**: Added `batch_subtitle_magnets.py` for batch code lookup with subtitle priority.
+* 🖱️ **File Picker**: `start.bat` now opens a file chooser, runs batch lookup, and saves results by input filename.
 * 🔤 **Priority Update**: Magnet priority now prefers subtitle (subtitle+HD > subtitle > HD > first).
 * 🗺️ **ID Resolution**: Supports public prefix listing via `javdb-cli` to resolve codes to JavDB IDs without login.
 
