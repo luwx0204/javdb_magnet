@@ -759,30 +759,38 @@ class JavDBMagnetCrawler:
         return ""
     
     def _filter_magnets_by_priority(self, magnet_links: List[MagnetLink]) -> List[MagnetLink]:
-        """根據優先順序選擇一個最佳磁力鏈接"""
+        """根據優先順序選擇一個最佳磁力鏈接（字幕優先）"""
         if not magnet_links:
             return []
         
-        # 優先順序：1.高清 2.字幕 3.第一個
-        high_quality = []
+        # 優先順序：1.字幕（優質字幕優先） 2.高清 3.第一個
         subtitle = []
+        subtitle_high_quality = []
+        high_quality = []
+        subtitle_tags = ['字幕', 'Subtitle', '中文', 'Chinese', '中字']
+        hd_tags = ['高清', 'HD', '4K', '1080p', '720p']
         
         for magnet in magnet_links:
-            has_high_quality = any(tag in magnet.tags for tag in ['高清', 'HD', '4K', '1080p', '720p'])
-            has_subtitle = any(tag in magnet.tags for tag in ['字幕', 'Subtitle'])
+            has_subtitle = any(tag in magnet.tags for tag in subtitle_tags)
+            has_high_quality = any(tag in magnet.tags for tag in hd_tags)
             
-            if has_high_quality:
-                high_quality.append(magnet)
-            elif has_subtitle:
+            if has_subtitle:
                 subtitle.append(magnet)
+                if has_high_quality:
+                    subtitle_high_quality.append(magnet)
+            elif has_high_quality:
+                high_quality.append(magnet)
         
         # 按優先順序返回一個最佳選擇
-        if high_quality:
-            self.logger.info(f"選擇高清磁力鏈接: {high_quality[0].copy_url}")
-            return [high_quality[0]]  # 只返回第一個高清
+        if subtitle_high_quality:
+            self.logger.info(f"選擇字幕高清磁力鏈接: {subtitle_high_quality[0].copy_url}")
+            return [subtitle_high_quality[0]]
         elif subtitle:
             self.logger.info(f"選擇字幕磁力鏈接: {subtitle[0].copy_url}")
             return [subtitle[0]]  # 只返回第一個字幕
+        elif high_quality:
+            self.logger.info(f"選擇高清磁力鏈接: {high_quality[0].copy_url}")
+            return [high_quality[0]]  # 只返回第一個高清
         else:
             self.logger.info(f"選擇第一個磁力鏈接: {magnet_links[0].copy_url}")
             return [magnet_links[0]]  # 只返回第一個

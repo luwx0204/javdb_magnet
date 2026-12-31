@@ -233,7 +233,34 @@ python javdb_magnet_cli.py top30 --export txt --output my_magnets.txt
 
 ---
 
+## 📦 批次查詢（字幕優先）
+
+使用 `batch_subtitle_magnets.py` 批次讀取番號清單，逐部取得磁力，優先選擇帶「字幕」標籤的磁力（字幕高清 > 字幕 > 高清 > 第一個）。
+
+```bash
+python batch_subtitle_magnets.py 番號清單.txt
+```
+
+由於 JavDB 現時匿名搜索需要登入，可用 `javdb-cli` 的公開前綴列表介面先解析番號對應的影片 ID（需要先準備 `javdb-cli` 執行檔）：
+
+```bash
+python batch_subtitle_magnets.py 番號清單.txt --javdb-cli /path/to/javdb-cli
+```
+
+輸出檔案（預設在 `magnet/`）：
+
+- `tier100_subtitle_first_纯磁力.txt`：純磁力清單（每行一個）
+- `tier100_subtitle_first_对照表.tsv`：番號、是否字幕、標籤、大小、磁力
+- `tier100_subtitle_first.json`：詳細結果與斷點續傳進度
+
+---
+
 ## 🔄 Update Log
+
+### v1.1.5 (2026-12-31)
+* 🎬 **Batch Subtitle-First**: Added `batch_subtitle_magnets.py` for batch code lookup with subtitle priority.
+* 🔤 **Priority Update**: Magnet priority now prefers subtitle (subtitle+HD > subtitle > HD > first).
+* 🗺️ **ID Resolution**: Supports public prefix listing via `javdb-cli` to resolve codes to JavDB IDs without login.
 
 ### v1.1.4 (2026-02-12)
 * 🛡️ **Base Code Deduplication**: Same movie variants (e.g. MIDA-348, MIDA-348-C) now merge into a single record in `scraped_movies.json`.
